@@ -337,7 +337,20 @@ this.giparams = JSON.stringify({
 _Returned event data_
 ```javascript
 data = {
-    "mapOutputId": "mapMoveEnd"
+    "mapOutputId": "mapMoveEnd",
+    "extent": [
+        10.38607418832841,
+        63.41947665736146,
+        10.477919652427957,
+        63.43754761711075
+    ],
+    "center": {
+        "epsg": "EPSG:32632",
+        "lon": 571463.8558368683,
+        "lat": 7034133.836538312,
+        "zoom": 13,
+        "scale": 10000
+    }
 }
 
 mapOutputData(data: any): void {
