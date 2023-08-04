@@ -14,19 +14,29 @@ this.giparams = JSON.stringify({
 });
 ```
 
-#### Makes a specific layer invisible on the map, identified by its unique identifier (guid).
+#### Makes a specific layer invisible on the map, identified by its unique identifier (guid) or by its name.
 ```javascript
 this.giparams = JSON.stringify({
   giParamId: 'hideLayer',
-  guid: string,
+  guid?: string,
+  name?: string,
 });
 ```
 
-#### Makes a specific layer invisible on the map, identified by its name.
+#### Makes a specific layer invisible on the map, identified by its name - *(DEPRECATED)*.
 ```javascript
 this.giparams = JSON.stringify({
   giParamId: 'hideLayerByName',
   name: string,
+});
+```
+
+#### Makes a specific layer invisible on the map, identified by its unique identifiers (guids) or by its names.
+```javascript
+this.giparams = JSON.stringify({
+  giParamId: 'hideLayers',
+  guids?: string[],
+  names?: string[],
 });
 ```
 
@@ -124,15 +134,16 @@ this.giparams = JSON.stringify({
 });
 ```
 
-#### Reveals a layer by its unique identifier (guid).
+#### Reveals a layer by its unique identifier (guid) or by its name.
 ```javascript
 this.giparams = JSON.stringify({
   giParamId: 'showLayer',
-  guid: string,
+  guid?: string,
+  name?: string
 });
 ```
 
-#### Reveals a layer by its name.
+#### Reveals a layer by its name - *(DEPRECATED)*.
 ```javascript
 this.giparams = JSON.stringify({
   giParamId: 'showLayerByName',
@@ -140,11 +151,12 @@ this.giparams = JSON.stringify({
 });
 ```
 
-#### Reveals multiple layers identified by their unique identifiers (guids).
+#### Reveals multiple layers identified by their unique identifiers (guids) or by its names.
 ```javascript
 this.giparams = JSON.stringify({
   giParamId: 'showLayers',
-  guids: string[],
+  guids?: string[],
+  names?: string[],
 });
 ```
 
@@ -265,5 +277,16 @@ this.giparams = JSON.stringify({
   layerName: string,
   template: string,
   popoverColor: string,
+});
+```
+
+#### Start / stop geolocation.
+```javascript
+this.giparams = JSON.stringify({
+  giParamId: 'geolocation',
+  active: boolean,
+  accuracyCircleFillColor?: string,
+  geolocationImageSrc?: string,
+  geolocationImageScale?: number,
 });
 ```
